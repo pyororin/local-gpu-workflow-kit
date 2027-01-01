@@ -1,0 +1,59 @@
+{
+  "checked_on": "2027-01-01",
+  "issues": [
+    {
+      "id": "portable-old-rocm",
+      "source": "https://github.com/Comfy-Org/ComfyUI/issues/18047",
+      "when": {"os": ["Windows"], "rocm_wheel_max": "7.2"},
+      "level": "warn",
+      "workaround_tested": false,
+      "en": {"title": "Your PyTorch was built for an old ROCm (7.2 or earlier)", "fix": "A user reported better speed and stability after moving to ROCm 10.2 wheels. Try it in a separate copy of ComfyUI, not in the one you rely on. For the RX 7900 series, the steps are in README.md, \"Try ROCm 10.2\".", "note": "We tried it on an RX 7900 XTX with Windows (SDXL, 1024×1024). The first image took about 13 s instead of 31 s. Later images took about the same time. We have not verified the stability."},
+      "ja": {"title": "PyTorchが古いROCm（7.2以前）向けです", "fix": "ROCm 10.2向けに替えて速度と安定性が上がったという報告があります。普段の環境ではなく、別に用意したComfyUIで試してください。RX 7900シリーズの手順は、README.ja.md の「ROCm 10.2を試す」にあります。", "note": "WindowsのRX 7900 XTXで試しました（SDXL、1024×1024）。最初の1枚は約31秒から約13秒になり、2枚目以降はほぼ同じでした。安定性は未検証です。"}
+    },
+    {
+      "id": "qwen-image-edit-segfault",
+      "source": "https://github.com/Comfy-Org/ComfyUI/issues/18540",
+      "when": {"os": ["Linux"], "arch": ["gfx1100", "gfx1101", "gfx1102"], "rocm_wheel_max": "7.2", "env_not": {"COMFYUI_ENABLE_MIOPEN": "1", "HSA_TOOLS_DISABLE_REGISTER": "1"}},
+      "level": "info",
+      "workaround_tested": false,
+      "en": {"title": "Qwen-Image 2.1 image editing may crash ComfyUI", "fix": "Set COMFYUI_ENABLE_MIOPEN=1 before starting ComfyUI. The first run is slow. If that does not help, try HSA_TOOLS_DISABLE_REGISTER=1, or use ROCm 10.x wheels.", "note": "We tested only the calculation that crashes, on an RX 7900 XTX. Both settings stopped the crash. We have not tested the full model or ROCm 10.x."},
+      "ja": {"title": "Qwen-Image 2.1の画像編集でComfyUIが落ちることがあります", "fix": "起動前に COMFYUI_ENABLE_MIOPEN=1 を設定します。初回は時間がかかります。直らなければ HSA_TOOLS_DISABLE_REGISTER=1 を試すか、ROCm 10.x向けのPyTorchを使います。", "note": "落ちる計算だけを、RX 7900 XTXで試しました。2つの設定とも、落ちなくなりました。モデル全体と ROCm 10.x では未検証です。"}
+    },
+    {
+      "id": "vbar-allocation-failed",
+      "source": "https://github.com/Comfy-Org/ComfyUI/issues/17915",
+      "when": {"os": ["Linux"], "hip_min": "7.14", "kernel_below": "6.10", "dynamic_vram": true},
+      "level": "warn",
+      "workaround_tested": false,
+      "en": {"title": "Model loading may fail with \"VBAR allocation failed\"", "fix": "Start ComfyUI with --disable-dynamic-vram, or use Linux kernel 6.10 or newer."},
+      "ja": {"title": "モデルの読み込みが「VBAR allocation failed」で失敗することがあります", "fix": "--disable-dynamic-vram を付けて起動するか、Linuxカーネル 6.10 以降を使います。"}
+    },
+    {
+      "id": "dynamic-vram-black-images",
+      "source": "https://github.com/Comfy-Org/ComfyUI/issues/18518",
+      "when": {"os": ["Linux"], "hip_min": "7.14", "hip_below": "7.17", "dynamic_vram": true},
+      "level": "warn",
+      "workaround_tested": false,
+      "en": {"title": "Images may turn black or corrupt when VRAM fills up", "fix": "Start ComfyUI with --disable-dynamic-vram, or use ROCm 10.2 wheels."},
+      "ja": {"title": "VRAMが埋まると、画像が黒くなったり壊れたりすることがあります", "fix": "--disable-dynamic-vram を付けて起動するか、ROCm 10.2向けのPyTorchを使います。"}
+    },
+    {
+      "id": "compiler-fast-disk-slow",
+      "source": "https://github.com/Comfy-Org/ComfyUI/issues/17573",
+      "when": {"os": ["Linux"], "arch": ["gfx1100"], "hip_min": "7.17", "comfyui_min": "0.42.0", "flags_absent_all": ["--disable-comfy-compiler", "--disable-fast-disk"]},
+      "level": "info",
+      "workaround_tested": false,
+      "en": {"title": "Large video models may run much slower per step", "fix": "If sampling is slow, try --disable-fast-disk or --disable-comfy-compiler and compare."},
+      "ja": {"title": "大きな動画モデルで、1ステップの処理が大幅に遅くなることがあります", "fix": "遅いときは --disable-fast-disk か --disable-comfy-compiler を付けて比べてください。"}
+    },
+    {
+      "id": "minimax-h3-partial-load",
+      "source": "https://github.com/Comfy-Org/ComfyUI/issues/17624",
+      "when": {"os": ["Windows"], "arch": ["gfx1100", "gfx1201"]},
+      "level": "info",
+      "workaround_tested": false,
+      "en": {"title": "MiniMax H3 may crash when it does not fit in VRAM", "fix": "No workaround was listed when this was checked. See the source for updates."},
+      "ja": {"title": "MiniMax H3がVRAMに収まらないと、強制終了することがあります", "fix": "確認時点で回避策は示されていません。最新の状況は出典を見てください。"}
+    }
+  ]
+}
